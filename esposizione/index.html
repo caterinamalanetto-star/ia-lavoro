@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le donne svolgono più spesso lavori esposti all’IA – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style></style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">Le donne svolgono più spesso lavori esposti all’IA</h1><p class="r-sub">Quota di occupati in professioni esposte all’IA generativa. Ogni figura vale l’1% di donne o uomini occupati</p></header>
+<div class="seg" id="seg"></div>
+<div style="display:flex;gap:28px;margin-top:16px"><div style="flex:1"><div class="r-big" style="margin:0 0 8px"><span class="r-big__num" id="nf"></span><span class="r-big__label">delle donne</span></div><svg class="people" id="f" role="img"></svg></div>
+<div style="flex:1"><div class="r-big" style="margin:0 0 8px"><span class="r-big__num" id="nm"></span><span class="r-big__label">degli uomini</span></div><svg class="people" id="m" role="img"></svg></div></div>
+<p class="detail" id="det"></p><p class="r-note">Esposizione significa che una parte delle mansioni può essere svolta o cambiata dall’IA. Non misura i posti persi.</p>
+<footer class="r-foot"><span>Fonte: Ilo, Generative AI and Jobs, Working Paper 140, 2025</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+function people(svg,cols){var s="";for(var i=0;i<100;i++){var x=(i%cols)*20,y=Math.floor(i/cols)*30;s+="<g transform='translate("+x+","+y+")'><circle cx='10' cy='7' r='5'/><path d='M2 27v-6a8 8 0 0 1 16 0v6z'/></g>"}svg.setAttribute("viewBox","0 0 "+cols*20+" "+Math.ceil(100/cols)*30);svg.innerHTML=s;return svg.querySelectorAll("g")}R.loadCSV("../data/esposizione.csv").then(function(d){var f=people($("#f"),10),m=people($("#m"),10);
+function paint(g,v,col){[].forEach.call(g,function(p,i){var on=i<Math.floor(v),part=i===Math.floor(v)&&v%1;p.style.fill=on||part?col:"var(--grey-light)";p.style.opacity=part?.55:1})}
+function draw(i){var r=d[i],a=R.num(r.Donne),b=R.num(r.Uomini),f1=function(v){return R.fmt(v,v%1?1:0)+"%"};paint(f,a,"var(--red)");paint(m,b,"var(--blue)");$("#nf").textContent=f1(a);$("#nm").textContent=f1(b);
+$("#det").textContent=r.Area+", "+(r.Livello==="alta"?"solo la fascia di esposizione più alta":"tutti i gradi di esposizione")+": "+f1(a)+" delle donne e "+f1(b)+" degli uomini.";$("#f").setAttribute("aria-label",f1(a)+" delle donne");$("#m").setAttribute("aria-label",f1(b)+" degli uomini")}
+d.forEach(function(r,i){var bt=document.createElement("button");bt.textContent=(r.Area==="Paesi ad alto reddito"?"Paesi ricchi":r.Area)+(r.Livello==="alta"?", fascia alta":", ogni grado");bt.setAttribute("aria-pressed",i===1);bt.onclick=function(){[].forEach.call($("#seg").children,function(c){c.setAttribute("aria-pressed",c===bt)});draw(i)};$("#seg").appendChild(bt)});
+draw(1);R.scheduleHeight()}).catch(function(e){R.fail("#seg",e)});
+})();
+</script>
+</body>
+</html>

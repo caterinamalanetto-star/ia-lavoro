@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Italia sportelli e segreterie tra i lavori più esposti all’IA – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style></style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">In Italia sportelli e segreterie tra i lavori più esposti all’IA</h1><p class="r-sub">Indice di esposizione corretto per la possibilità che l’IA affianchi chi lavora. Le professioni ai due estremi della classifica</p></header>
+<input id="q" type="search" placeholder="Cerca un lavoro, per esempio segreteria" aria-label="Cerca una professione" style="width:100%;margin:20px 0 0;padding:12px 14px;font:15px var(--sans);color:var(--ink);background:var(--tip-bg);border:1px solid var(--grey-light);border-radius:8px">
+<div class="r-chart" id="c" style="margin-top:16px"></div><p class="detail" id="det" aria-live="polite">Tocca un punto o cerca una professione.</p><div class="rows" id="rows"></div>
+<p class="r-note">Sono mostrate solo le professioni con i valori più alti e più bassi. Un valore alto indica più esposizione e meno affiancamento, non un posto perso.</p>
+<footer class="r-foot"><span>Fonte: Ferri e Filosa (Inapp), Lavoro, formazione e IA in Italia, luglio 2026</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+R.loadCSV("../data/inapp.csv").then(function(d){d.forEach(function(r){r.v=R.num(r.Indice)});var q="",dots;
+function show(r){$("#det").innerHTML="<b>"+r.Professione+"</b>: indice "+R.fmt(r.v,2)+", tra le "+(r.Gruppo==="piu"?"più":"meno")+" esposte.";if(dots)dots.attr("r",function(o){return o===r?9:5.5})}
+R.responsive("#c",function(W){var H=150,x=d3.scaleLinear().domain([-.6,.95]).range([10,W-10]);d3.select("#c svg").remove();var s=d3.select("#c").append("svg").attr("width",W).attr("height",H).attr("role","img").attr("aria-label","Professioni italiane ordinate per indice di esposizione");
+s.append("line").attr("class","baseline").attr("x1",x(0)).attr("x2",x(0)).attr("y1",0).attr("y2",H-22);s.append("g").attr("class","axis axis--x").attr("transform","translate(0,"+(H-20)+")").call(d3.axisBottom(x).ticks(W<520?4:8).tickFormat(function(v){return R.fmt(v,1)}));
+s.append("text").attr("class","series-label").attr("x",10).attr("y",14).text("Meno esposte");s.append("text").attr("class","series-label").attr("x",W-10).attr("y",14).attr("text-anchor","end").text("Più esposte");
+var nodes=d.map(function(r){return{r:r,x:x(r.v),y:75}});d3.forceSimulation(nodes).force("x",d3.forceX(function(n){return x(n.r.v)}).strength(1)).force("y",d3.forceY(75)).force("c",d3.forceCollide(7)).stop().tick(200);
+dots=s.append("g").selectAll("circle").data(nodes.map(function(n){n.r.cx=n.x;n.r.cy=n.y;return n.r})).join("circle").attr("cx",function(r){return r.cx}).attr("cy",function(r){return r.cy}).attr("r",5.5).style("cursor","pointer").style("fill",function(r){return r.Gruppo==="piu"?"var(--red)":"var(--blue)"}).on("pointerenter pointerdown",function(e,r){show(r)});filter()});
+function filter(){var hit=d.filter(function(r){return r.Professione.toLowerCase().indexOf(q)>=0});if(dots)dots.style("opacity",function(r){return hit.indexOf(r)>=0?1:.15});
+var box=$("#rows");box.innerHTML="";if(q){hit.forEach(function(r){var e=document.createElement("div");e.className="row";e.innerHTML="<span>"+r.Professione+"</span><b>"+R.fmt(r.v,2)+"</b>";e.onclick=function(){show(r)};box.appendChild(e)});if(!hit.length)box.innerHTML="<p class='r-note'>Questa professione non compare tra gli estremi della classifica.</p>"}R.scheduleHeight()}
+$("#q").addEventListener("input",function(){q=this.value.trim().toLowerCase();filter()})}).catch(function(e){R.fail("#c",e)});
+})();
+</script>
+</body>
+</html>

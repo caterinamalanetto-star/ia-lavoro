@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Su 100 lavoratori, 64 avranno bisogno di formazione entro il 2032 – Radar QN</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<link rel="stylesheet" href="../assets/extra.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style></style>
+</head>
+<body>
+<main class="radar">
+<header><h1 class="r-title">Su 100 lavoratori, 64 avranno bisogno di formazione entro il 2032</h1><p class="r-sub">Previsioni dei grandi datori di lavoro. Scegli un gruppo per vederlo tra le 100 figure</p></header>
+<div class="seg" id="area"><button data-v="Mondo" aria-pressed="true">Mondo</button><button data-v="Italia" aria-pressed="false">Italia</button></div>
+<svg class="people" id="p" role="img" style="margin:16px 0"></svg><div class="seg" id="seg"></div>
+<footer class="r-foot"><span>Fonte: World Economic Forum, Future of Jobs Report 2027</span><span>Elaborazione Radar – QN</span></footer>
+</main>
+<script>
+(function(){
+var R=Radar,$=function(s){return document.querySelector(s)};
+function people(svg,cols){var s="";for(var i=0;i<100;i++){var x=(i%cols)*20,y=Math.floor(i/cols)*30;s+="<g transform='translate("+x+","+y+")'><circle cx='10' cy='7' r='5'/><path d='M2 27v-6a8 8 0 0 1 16 0v6z'/></g>"}svg.setAttribute("viewBox","0 0 "+cols*20+" "+Math.ceil(100/cols)*30);svg.innerHTML=s;return svg.querySelectorAll("g")}R.loadCSV("../data/formazione.csv").then(function(d){var g=people($("#p"),window.innerWidth<520?10:20),area="Mondo",sel=null,col=["var(--grey-light)","var(--blue)","var(--blue-4)","var(--red)"];
+function draw(){var i=0;d.forEach(function(r,k){for(var n=0;n<R.num(r[area]);n++,i++){g[i].style.fill=col[k];g[i].style.opacity=sel==null||sel===k?1:.15}});
+$("#seg").innerHTML="";d.forEach(function(r,k){var b=document.createElement("button");b.innerHTML="<i class='sw' style='background:"+col[k]+";margin-right:6px'></i>"+r.Gruppo+": "+r[area];b.setAttribute("aria-pressed",sel===k);b.onclick=function(){sel=sel===k?null:k;draw()};$("#seg").appendChild(b)});
+$("#p").setAttribute("aria-label",area+": "+d.map(function(r){return r.Gruppo+" "+r[area]}).join(", "));R.scheduleHeight()}
+$("#area").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;area=b.dataset.v;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});draw()});draw()}).catch(function(e){R.fail("#seg",e)});
+})();
+</script>
+</body>
+</html>

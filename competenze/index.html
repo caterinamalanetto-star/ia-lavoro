@@ -9,26 +9,38 @@
 <link rel="stylesheet" href="../assets/extra.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="../assets/radar.js"></script>
-<style></style>
+<style>.r-chart text{font-family:var(--sans)}#c circle{opacity:.96}#c g{touch-action:none}</style>
 </head>
 <body>
 <main class="radar">
-<header><h1 class="r-title">IA in testa, ma sette competenze chiave su dieci non sono tecniche</h1><p class="r-sub">Quota di grandi datori di lavoro che indica ciascuna competenza come essenziale nel 2027</p></header>
-<div class="seg" id="seg"><button data-v="" aria-pressed="true">Tutte</button><button data-v="tecnologica" aria-pressed="false">Tecnologiche</button><button data-v="umana" aria-pressed="false">Personali, relazionali e di ragionamento</button></div>
-<div class="rows" id="rows"></div><p class="detail" id="det" aria-live="polite">Tocca una competenza per sapere che cosa comprende.</p>
+<header><h1 class="r-title">IA in testa, ma sette competenze chiave su dieci non sono tecniche</h1><p class="r-sub">Quota di grandi datori di lavoro che indica ciascuna competenza come essenziale nel 2027. Più grande la bolla, più alta la quota</p></header>
+<div class="seg" id="seg"><button data-v="" aria-pressed="true">Tutte insieme</button><button data-v="1" aria-pressed="false">Dividi: tecniche e umane</button></div>
+<div class="r-chart" id="c" style="margin-top:10px"></div>
+<div class="r-key"><span><i class="sw" style="background:var(--blue)"></i>Tecnologiche</span><span><i class="sw" style="background:var(--grey-4)"></i>Personali, relazionali e di ragionamento</span></div>
+<p class="detail" id="det" aria-live="polite">Tocca una bolla. Puoi anche trascinarla.</p>
 <footer class="r-foot"><span>Fonte: World Economic Forum, Future of Jobs Report 2027</span><span>Elaborazione Radar – QN</span></footer>
 </main>
 <script>
 (function(){
 var R=Radar,$=function(s){return document.querySelector(s)};
-R.loadCSV("../data/competenze.csv").then(function(d){var box=$("#rows");
-d.forEach(function(r){var v=R.num(r.Quota),e=document.createElement("div");e.className="row";e.tabIndex=0;e.dataset.t=r.Tipo;
-e.innerHTML="<span>"+r.Competenza+"</span><div class='track'><div class='bar' style='left:0;width:0;background:var("+(r.Tipo==="umana"?"--grey":"--blue")+")'></div><span class='val' style='left:"+(v*1.5+1)+"%'>"+v+"%</span></div>";
-box.appendChild(e);var b=e.querySelector(".bar");R.onFirstView(box,function(){});setTimeout(function(){b.style.width=v*1.5+"%"},80);
-["pointerenter","focus","click"].forEach(function(k){e.addEventListener(k,function(){$("#det").innerHTML="<b>"+r.Competenza+"</b> ("+v+"%). "+r["Che cosa significa"]+"."})});});
-$("#seg").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});
-[].forEach.call(box.children,function(e){e.style.display=!b.dataset.v||e.dataset.t===b.dataset.v?"":"none"});R.scheduleHeight()});
-R.scheduleHeight();}).catch(function(e){R.fail("#rows",e)});
+var SH=["Alfabetizzazione IA","IA, automazione, dati","Flessibilità","Pensiero analitico","Pensiero creativo","Leadership","Curiosità","Collaborazione","Uso della tecnologia","Ascolto dei clienti"];
+R.loadCSV("../data/competenze.csv").then(function(d){var split=false,sim,timer;
+d.forEach(function(r,i){r.v=R.num(r.Quota);r.s=SH[i];r.t=r.Tipo==="tecnologica"});
+R.responsive("#c",function(W){var narrow=W<520,H=narrow?470:400,R0=Math.min(70,W*.158);if(sim)sim.stop();if(timer)timer.stop();d3.select("#c svg").remove();
+var svg=d3.select("#c").append("svg").attr("width",W).attr("height",H).attr("role","img").attr("aria-label","Bolle: "+d.map(function(r){return r.Competenza+" "+r.v+"%"}).join(", "));
+d.forEach(function(r,i){r.r=R0*Math.sqrt(r.v/53);r.x=W/2+Math.cos(i)*W/3;r.y=H/2+Math.sin(i)*H/3;r.ph=i*1.7});
+var g=svg.selectAll("g").data(d).join("g").style("cursor","grab");
+var c=g.append("circle").attr("r",0).style("fill",function(r){return r.t?"var(--blue)":"var(--grey-4)"});c.transition().duration(R.DUR).delay(function(r,i){return i*70}).attr("r",function(r){return r.r});
+g.each(function(r){var t=d3.select(this).append("text").attr("text-anchor","middle").style("fill",r.t?"#fff":"#121212").style("pointer-events","none");var words=r.s.split(" "),lines=[],cur="";words.forEach(function(w){if((cur+" "+w).length>15&&cur){lines.push(cur);cur=w}else cur=cur?cur+" "+w:w});lines.push(cur);
+lines.forEach(function(l,i){t.append("tspan").attr("x",0).attr("y",(i-lines.length/2)*13+6).style("font-size",narrow?"10.5px":"12px").style("font-weight",600).text(l)});t.append("tspan").attr("x",0).attr("y",lines.length*13/2+10).style("font-size",narrow?"13px":"16px").style("font-weight",700).text(r.v+"%")});
+function fx(r){if(!split)return W/2;return narrow?W/2:(r.t?W*.23:W*.67)}function fy(r){if(!split)return H/2;return narrow?(r.t?H*.18:H*.66):H/2}
+function paint(){g.attr("transform",function(r){r.x=Math.max(r.r,Math.min(W-r.r,r.x));r.y=Math.max(r.r,Math.min(H-r.r,r.y));return"translate("+r.x+","+r.y+")"})}
+sim=d3.forceSimulation(d).force("x",d3.forceX(fx).strength(.05)).force("y",d3.forceY(fy).strength(.06)).force("c",d3.forceCollide(function(r){return r.r+2}).iterations(3)).velocityDecay(.35).on("tick",paint);
+if(R.reduced){sim.stop();sim.tick(300);paint()}else{sim.alphaTarget(.02);timer=d3.timer(function(ms){d.forEach(function(r){r.vx+=Math.cos(ms/900+r.ph)*.035;r.vy+=Math.sin(ms/1100+r.ph)*.035})})}
+g.call(d3.drag().on("drag",function(e,r){r.fx=e.x;r.fy=e.y;sim.alpha(.4).restart()}).on("end",function(e,r){r.fx=r.fy=null}));
+g.on("pointerenter pointerdown",function(e,r){$("#det").innerHTML="<b>"+r.Competenza+"</b> ("+r.v+"%). "+r["Che cosa significa"]+".";g.style("opacity",function(o){return o===r?1:.45})}).on("pointerleave",function(){g.style("opacity",1)});
+$("#seg").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;[].forEach.call(this.children,function(x){x.setAttribute("aria-pressed",x===b)});split=!!b.dataset.v;sim.force("x").initialize(d);sim.force("x",d3.forceX(fx).strength(.09)).force("y",d3.forceY(fy).strength(.09));if(R.reduced){sim.alpha(1).stop();sim.tick(300);paint()}else sim.alpha(.9).restart()}});
+}).catch(function(e){R.fail("#c",e)});
 })();
 </script>
 </body>

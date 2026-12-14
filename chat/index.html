@@ -3,43 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lavoro e IA, i dati domanda per domanda – Radar QN</title>
+<title>Lavoro e IA, chiedi ai dati – Radar QN</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
 <link rel="stylesheet" href="../assets/radar.css">
 <link rel="stylesheet" href="../assets/extra.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="../assets/radar.js"></script>
-<style>.chat{position:relative;margin-top:20px;background:var(--tip-bg);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
-.chat__top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--rule);font-size:14px}.dot{width:10px;height:10px;border-radius:50%;background:var(--red)}.tag{margin-left:auto;font-size:12px;color:var(--ink-2)}
-.chat__log{position:relative;height:380px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.msg{font-size:15px;line-height:1.55;max-width:90%;flex:none;animation:in .3s ease}.msg.me{align-self:flex-end;background:var(--blue);color:#fff;padding:9px 14px;border-radius:14px 14px 2px 14px}
-.msg.bot small{display:block;margin-top:6px;font-size:12px;color:var(--ink-2)}
-.spec{font-weight:600;border-bottom:2px solid var(--blue);cursor:help}
-.chat__q{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-top:1px solid var(--rule)}.chip:disabled{opacity:.4;cursor:default}
-.typing i{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:var(--grey);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes b{50%{transform:translateY(-4px)}}@keyframes in{from{opacity:0;transform:translateY(6px)}}</style>
+<style>.chat{position:relative;margin-top:20px;background:var(--tip-bg);border:1px solid var(--rule);border-radius:20px}
+.chat__top{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:15px}.tag{font-size:12px;color:var(--ink-2)}
+.new{margin-left:auto;font:600 12px var(--sans);color:var(--ink);background:none;border:1px solid var(--rule);border-radius:999px;padding:7px 12px;cursor:pointer}
+.chat__log{height:430px;overflow-y:auto;padding:8px 16px 16px;display:flex;flex-direction:column;gap:18px}
+.welcome{margin:auto 0;text-align:center}.welcome p{font:700 24px/1.2 var(--serif);margin:0 0 20px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{font:500 14px/1.35 var(--sans);text-align:left;color:var(--ink);background:none;border:1px solid var(--rule);border-radius:14px;padding:14px;cursor:pointer}
+.card:hover,.chip:hover,.new:hover{background:var(--rule)}
+.msg{flex:none;font-size:15px;line-height:1.6}.msg.me{align-self:flex-end;max-width:80%;background:var(--rule);padding:10px 16px;border-radius:20px;overflow-wrap:anywhere}
+.msg.bot{display:flex;gap:12px}.txt{min-width:0;flex:1}.txt p{margin:2px 0 0}.msg.bot small{display:block;margin-top:8px;font-size:12px;color:var(--ink-2)}
+.av{flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;font:700 15px/28px var(--serif);text-align:center}
+.cursor{display:inline-block;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--ink);animation:bl 1s infinite}
+.streaming::after{content:"";display:inline-block;width:9px;height:9px;margin-left:4px;border-radius:50%;background:var(--ink)}
+@keyframes bl{50%{opacity:.2}}
+.spec{font-weight:600;border-bottom:2px solid var(--blue);cursor:help}.streaming .spec{border-color:transparent}
+.next{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding-left:40px;flex:none}
+.composer{display:flex;align-items:center;gap:8px;margin:0 12px;padding:6px 6px 6px 18px;border:1px solid var(--grey-light);border-radius:999px}
+.composer:focus-within{border-color:var(--ink-2)}
+.composer input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:16px var(--sans);padding:8px 0}
+.composer button{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:var(--grey-light);color:var(--tip-bg);font-size:19px;cursor:pointer}.composer button.on{background:var(--ink)}
+.chat__warn{font-size:11px;color:var(--ink-2);text-align:center;margin:8px 12px 10px}
+@media (max-width:519px){.cards{grid-template-columns:1fr}.next{padding-left:0}}</style>
 </head>
 <body>
 <main class="radar">
-<header><h1 class="r-title">Lavoro e IA, i dati domanda per domanda</h1><p class="r-sub">Scegli una domanda. Nelle risposte, passa il cursore o tocca le parole sottolineate per i dettagli</p></header>
-<div class="chat"><div class="chat__top"><span class="dot"></span><b>Chat Radar</b><span class="tag">Simulazione</span></div>
-<div class="chat__log" id="log" aria-live="polite"></div><div class="chat__q" id="qs"></div></div>
-<p class="r-note">Le risposte sono scritte dalla redazione sui rapporti citati. Nessun sistema di intelligenza artificiale risponde in tempo reale.</p>
-<footer class="r-foot"><span>Fonte: Ocse, Ilo, World Economic Forum, Stanford, Inapp</span><span>Elaborazione Radar – QN</span></footer>
+<header><h1 class="r-title">Lavoro e IA, chiedi ai dati</h1><p class="r-sub">Scrivi una domanda o scegline una. Nelle risposte, passa il cursore o tocca le parole sottolineate per i dettagli</p></header>
+<div class="chat">
+<div class="chat__top"><b>Chat Radar</b><span class="tag">Simulazione</span><button type="button" id="new" class="new">+ Nuova chat</button></div>
+<div class="chat__log" id="log" aria-live="polite"></div>
+<form class="composer" id="form" autocomplete="off"><input id="in" type="text" placeholder="Fai una domanda su lavoro e IA" aria-label="Scrivi una domanda"><button type="submit" aria-label="Invia" id="send">&#8593;</button></form>
+<p class="chat__warn">Risposte preparate dalla redazione sui rapporti citati. Non risponde un sistema di IA.</p>
+</div>
+<footer class="r-foot"><span>Fonte: Ocse, Ilo, World Economic Forum, Stanford, Inapp, Banca d’Italia</span><span>Elaborazione Radar – QN</span></footer>
 </main>
 <script>
 (function(){
 var R=Radar,$=function(s){return document.querySelector(s)};
 fetch("../data/chat.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(d){
-var log=$("#log"),tip=R.tooltip(document.querySelector(".chat"));
-function place(el){var c=document.querySelector(".chat").getBoundingClientRect(),b=el.getBoundingClientRect();tip.show(R.tipHTML({title:el.textContent,note:el.dataset.i}),b.left-c.left+b.width/2,b.top-c.top)}
+var chat=$(".chat"),log=$("#log"),input=$("#in"),tip=R.tooltip(chat),timers=[],used={};
+function norm(t){return t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function place(el){var c=chat.getBoundingClientRect(),b=el.getBoundingClientRect();tip.show(R.tipHTML({title:el.textContent,note:el.dataset.i}),b.left-c.left+b.width/2,b.top-c.top)}
 function html(t){return t.replace(/\[([^|\]]+)\|([^\]]+)\]/g,function(_,w,i){return "<span class='spec' role='button' tabindex='0' data-i=\""+i+"\">"+w+"</span>"})}
 function add(c,h){var e=document.createElement("div");e.className="msg "+c;e.innerHTML=h;log.appendChild(e);return e}
-function ask(q,btn,instant){tip.hide();btn.disabled=true;add("me",q.q);var a=add("bot","<span class='typing'><i></i><i></i><i></i></span>");log.scrollTop=log.scrollHeight;
-setTimeout(function(){a.innerHTML=html(q.a)+"<small>"+q.f+"</small>";log.scrollTop=a.offsetTop-60;R.scheduleHeight()},instant||R.reduced?0:700)}
-d.forEach(function(q,i){var b=document.createElement("button");b.className="chip";b.textContent=q.q;b.onclick=function(){ask(q,b)};$("#qs").appendChild(b);if(i===0)ask(q,b,true)});
+function down(){log.scrollTop=log.scrollHeight}
+function suggestions(box){d.filter(function(q){return !used[q.q]}).slice(0,3).forEach(function(q){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=q.q;b.onclick=function(){ask(q.q,q)};box.appendChild(b)})}
+function stream(el,done){var w=[];(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;var s=document.createElement("span");s.textContent=p;s.style.display="none";f.appendChild(s);w.push(s)});n.replaceChild(f,c)}else walk(c)})})(el);
+var i=0;(function step(){if(i<w.length){w[i++].style.display="";if(w[i])w[i++].style.display="";down();timers.push(setTimeout(step,32))}else done()})()}
+function ask(text,q){tip.hide();timers.forEach(clearTimeout);timers=[];var old=log.querySelector(".welcome");if(old)old.remove();
+[].forEach.call(log.querySelectorAll(".next,.msg.wait"),function(e){e.remove()});
+if(!q){var t=norm(text),best=0;d.forEach(function(c){var n=c.k.filter(function(k){return t.indexOf(k)>=0}).length;if(n>best){best=n;q=c}})}
+var me=add("me","");me.textContent=text;var m=add("bot wait","<span class='av'>R</span><div class='txt'><span class='cursor'></span></div>"),box=m.querySelector(".txt");down();
+var ans=q?html(q.a):"Per questa domanda non ho una risposta preparata. Prova con una di quelle qui sotto.";if(q)used[q.q]=1;
+timers.push(setTimeout(function(){m.classList.remove("wait");box.innerHTML="<p class='streaming'>"+ans+"</p>";var p=box.querySelector("p");
+function end(){p.classList.remove("streaming");if(q)box.insertAdjacentHTML("beforeend","<small>Fonte: "+q.f+"</small>");var n=document.createElement("div");n.className="next";suggestions(n);log.appendChild(n);down();R.scheduleHeight()}
+if(R.reduced)end();else stream(p,end)},R.reduced?0:600))}
+function welcome(){timers.forEach(clearTimeout);timers=[];used={};tip.hide();log.innerHTML="<div class='welcome'><p>Che cosa vuoi sapere sul lavoro e l’IA?</p><div class='cards'></div></div>";
+d.slice(0,4).forEach(function(q){var b=document.createElement("button");b.type="button";b.className="card";b.textContent=q.q;b.onclick=function(){ask(q.q,q)};log.querySelector(".cards").appendChild(b)});log.scrollTop=0}
+$("#form").addEventListener("submit",function(e){e.preventDefault();var v=input.value.trim();if(!v)return;input.value="";$("#send").classList.remove("on");ask(v)});
+input.addEventListener("input",function(){$("#send").classList.toggle("on",!!input.value.trim())});$("#new").onclick=welcome;
 ["pointerover","focusin","click"].forEach(function(k){log.addEventListener(k,function(e){var s=e.target.closest(".spec");if(s)place(s)})});
-log.addEventListener("pointerout",function(e){if(e.pointerType==="mouse"&&e.target.closest(".spec"))tip.hide()});log.addEventListener("scroll",tip.hide);R.dismissOutside(log,tip.hide);R.scheduleHeight()
+log.addEventListener("pointerout",function(e){if(e.pointerType==="mouse"&&e.target.closest(".spec"))tip.hide()});log.addEventListener("scroll",tip.hide);R.dismissOutside(log,tip.hide);welcome();R.scheduleHeight()
 }).catch(function(e){R.fail("#log",e)});
 })();
 </script>

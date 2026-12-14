@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="../assets/extra.css">
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="../assets/radar.js"></script>
-<style></style>
+<style>.crowd{margin-top:14px}.crowd__h{display:flex;justify-content:space-between;font-size:13px;gap:10px}.crowd__f{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin-top:6px;max-width:520px}.p{color:var(--grey-4);opacity:0;transform:translateX(18px);transition:opacity .4s,transform .4s,color .4s}.p.on{opacity:1;transform:none}.p svg{display:block;width:100%;fill:currentColor}</style>
 </head>
 <body>
 <main class="radar">
 <header><h1 class="r-title">Negli Usa meno lavoro per i ventenni nelle professioni esposte all’IA</h1><p class="r-sub">Variazione dell’occupazione tra novembre 2022 e giugno 2026, campione di buste paga statunitensi</p></header>
 <div class="r-big"><span class="r-big__num" style="color:var(--red)">19%</span><span class="r-big__label">il ritardo dei 22-25enni nei lavori esposti rispetto ai coetanei nei lavori meno esposti</span></div>
 <div class="seg" id="seg"><button data-v="esposizione" aria-pressed="true">22-25 anni, per esposizione</button><button data-v="eta" aria-pressed="false">Tutti i lavori, per età</button></div>
-<div class="rows" id="rows"></div>
+<p class="r-chart__sub" style="margin-top:14px">Ogni figura vale 10 occupati ogni 100 presenti a novembre 2022</p>
+<div id="rows"></div><button type="button" class="chip" id="again" style="margin-top:12px">&#8635; Rivedi</button>
 <p class="r-note">Dati descrittivi: gli autori non stabiliscono che l’IA sia la causa. Non riguardano l’Italia.</p>
 <p class="r-chart__head" style="margin-top:32px">Quando l’IA pesa sui tagli</p><p class="r-chart__sub">Risposte dei datori di lavoro Ocse che hanno ridotto il personale anche per l’IA</p>
 <div id="stack" style="display:flex;gap:2px;height:34px"></div><p class="detail" id="det" aria-live="polite">Tocca una parte della barra. Questi casi sono rari tra chi usa l’IA.</p>
@@ -26,10 +27,18 @@
 (function(){
 var R=Radar,$=function(s){return document.querySelector(s)};
 Promise.all([R.loadCSV("../data/giovani.csv"),R.loadCSV("../data/giovani-tagli.csv")]).then(function(res){
-var box=$("#rows");function draw(v){box.innerHTML="";res[0].filter(function(r){return r.Vista===v}).forEach(function(r){var n=R.num(r.Variazione),w=Math.abs(n)*3,e=document.createElement("div");e.className="row";
-e.innerHTML="<span>"+r.Gruppo+"</span><div class='track'><div class='bar' style='left:45%;width:0;background:var("+(n<0?"--red":"--grey")+")'></div><span class='val' style='left:"+(n<0?46:45+w+1)+"%'>"+(n>0?"+":"−")+Math.abs(n)+"%</span></div>";
-box.appendChild(e);var b=e.querySelector(".bar");setTimeout(function(){b.style.left=(n<0?45-w:45)+"%";b.style.width=w+"%"},60)});R.scheduleHeight()}
-$("#seg").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});draw(b.dataset.v)});draw("esposizione");
+var box=$("#rows"),cur="esposizione",timers=[];
+function person(){return "<span class='p'><svg viewBox='0 0 20 30'><circle cx='10' cy='6' r='5'/><path d='M3 29V19a7 7 0 0 1 14 0v10h-4v-7h-1v7H8v-7H7v7z'/></svg></span>"}
+function draw(v){cur=v;timers.forEach(clearTimeout);timers=[];box.innerHTML="";res[0].filter(function(r){return r.Vista===v}).forEach(function(r){var n=R.num(r.Variazione),end=(100+n)/10,col="var("+(n<0?"--red":"--blue")+")",e=document.createElement("div");e.className="crowd";
+e.innerHTML="<div class='crowd__h'><span>"+r.Gruppo+"</span><b>100</b></div><div class='crowd__f'>"+new Array(13).join(person())+"</div>";box.appendChild(e);
+var f=e.querySelectorAll(".p"),num=e.querySelector("b");
+[].forEach.call(f,function(x,i){x.className="p"+(i<10?" on":"")});
+function go(){num.style.color=col;var t0=null;(function tick(t){if(t0==null)t0=t;var k=R.reduced?1:Math.min(1,(t-t0)/1600);var val=10+(end-10)*k;num.textContent=Math.round(val*10)+" ("+(n>0?"+":"−")+Math.round(Math.abs(n)*k)+"%)";
+[].forEach.call(f,function(x,i){var part=Math.max(0,Math.min(1,val-i));var moving=(n<0&&i>=Math.floor(end)&&i<10)||(n>0&&i>=10&&i<Math.ceil(end));x.classList.toggle("on",part>0);x.firstChild.style.clipPath="inset(0 "+((1-(part||1))*100)+"% 0 0)";if(moving)x.style.color=col});
+if(k<1)requestAnimationFrame(tick)})(performance.now())}
+timers.push(setTimeout(go,R.reduced?0:700))});R.scheduleHeight()}
+$("#again").onclick=function(){draw(cur)};
+$("#seg").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});draw(b.dataset.v)});draw("esposizione");timers.forEach(clearTimeout);R.onFirstView(box,function(){draw(cur)});
 var col=["var(--red)","var(--grey-4)","var(--grey-2)"];res[1].forEach(function(r,i){var b=document.createElement("button");b.style.cssText="border:0;padding:0;cursor:pointer;font:600 13px var(--sans);color:#fff;background:"+col[i]+";flex:"+R.num(r.Quota);b.textContent=r.Quota+"%";b.setAttribute("aria-label",r.Gruppo+" "+r.Quota+"%");
 ["pointerenter","focus","click"].forEach(function(k){b.addEventListener(k,function(){$("#det").innerHTML="<b>"+r.Gruppo+"</b>: "+r.Quota+"% delle risposte."})});$("#stack").appendChild(b)});
 }).catch(function(e){R.fail("#rows",e)});

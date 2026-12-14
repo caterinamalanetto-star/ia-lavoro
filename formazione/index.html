@@ -21,11 +21,11 @@
 <script>
 (function(){
 var R=Radar,$=function(s){return document.querySelector(s)};
-function people(svg,cols){var s="";for(var i=0;i<100;i++){var x=(i%cols)*20,y=Math.floor(i/cols)*30;s+="<g transform='translate("+x+","+y+")'><circle cx='10' cy='7' r='5'/><path d='M2 27v-6a8 8 0 0 1 16 0v6z'/></g>"}svg.setAttribute("viewBox","0 0 "+cols*20+" "+Math.ceil(100/cols)*30);svg.innerHTML=s;return svg.querySelectorAll("g")}R.loadCSV("../data/formazione.csv").then(function(d){var g=people($("#p"),window.innerWidth<520?10:20),area="Mondo",sel=null,col=["var(--grey-light)","var(--blue)","var(--blue-4)","var(--red)"];
+function people(svg,cols){var s="";for(var i=0;i<100;i++){var x=(i%cols)*20,y=Math.floor(i/cols)*30;s+="<g transform='translate("+x+","+y+")'><circle cx='10' cy='7' r='5'/><path d='M2 27v-6a8 8 0 0 1 16 0v6z'/></g>"}svg.setAttribute("viewBox","0 0 "+cols*20+" "+Math.ceil(100/cols)*30);svg.innerHTML=s;var g=svg.querySelectorAll("g");[].forEach.call(g,function(p,i){p.style.transitionDelay=(R.reduced?0:i*14)+"ms"});return g}R.loadCSV("../data/formazione.csv").then(function(d){var g=people($("#p"),window.innerWidth<520?10:20),area="Mondo",sel=null,col=["var(--grey-light)","var(--blue)","var(--blue-4)","var(--red)"];
 function draw(){var i=0;d.forEach(function(r,k){for(var n=0;n<R.num(r[area]);n++,i++){g[i].style.fill=col[k];g[i].style.opacity=sel==null||sel===k?1:.15}});
 $("#seg").innerHTML="";d.forEach(function(r,k){var b=document.createElement("button");b.innerHTML="<i class='sw' style='background:"+col[k]+";margin-right:6px'></i>"+r.Gruppo+": "+r[area];b.setAttribute("aria-pressed",sel===k);b.onclick=function(){sel=sel===k?null:k;draw()};$("#seg").appendChild(b)});
 $("#p").setAttribute("aria-label",area+": "+d.map(function(r){return r.Gruppo+" "+r[area]}).join(", "));R.scheduleHeight()}
-$("#area").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;area=b.dataset.v;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});draw()});draw()}).catch(function(e){R.fail("#seg",e)});
+R.onFirstView($("#p"),draw);$("#area").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;area=b.dataset.v;[].forEach.call(this.children,function(c){c.setAttribute("aria-pressed",c===b)});draw()});[].forEach.call(g,function(p){p.style.fill="var(--grey-light)"})}).catch(function(e){R.fail("#seg",e)});
 })();
 </script>
 </body>

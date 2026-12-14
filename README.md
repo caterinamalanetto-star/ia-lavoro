@@ -8,4 +8,4 @@
 - [Le competenze](https://caterinamalanetto-star.github.io/ia-lavoro/competenze/)
 - [100 lavoratori e la formazione](https://caterinamalanetto-star.github.io/ia-lavoro/formazione/)
 
-Fonti: Ocse, World Economic Forum, Ilo, Inapp, Stanford Digital Economy Lab. Dati in `data/`.
+Fonti: Ocse, World Economic Forum, Ilo, Inapp, Stanford Digital Economy Lab, Banca d’Italia. Dati in `data/`.

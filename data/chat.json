@@ -1,7 +1,92 @@
 [
-{"q":"L’IA sta già cancellando posti di lavoro?","a":"Finora ha [pesato poco sui licenziamenti|Tra i datori di lavoro Ocse che usano l’IA, l’11% ha ridotto il personale. Di questi, il 9% dà all’IA un ruolo principale e il 24% un ruolo secondario.]. Le grandi aziende prevedono per il futuro [19 milioni di posti creati e 18 eliminati|Stima mondiale al 2032 per l’IA generativa e agentica. È una previsione dei datori di lavoro.].","f":"Ocse; World Economic Forum"},
-{"q":"Quali lavori sono più esposti?","a":"Soprattutto quelli [impiegatizi|Inserimento dati, dattilografia, contabilità e lavori d’ufficio. Nella fascia più alta ci sono anche analisti finanziari e sviluppatori web.]. In Italia spiccano [sportelli e segreterie|Studio Inapp: protocollo e smistamento documenti, cassa interna, sportelli postali, bancari e assicurativi, segreteria.]. [Esposto|Una parte delle mansioni può essere svolta o cambiata dall’IA. Il posto può restare.] non significa eliminato.","f":"Ilo; Inapp"},
-{"q":"Che cosa succede ai giovani?","a":"Negli Stati Uniti i 22-25enni nei lavori esposti sono [19% sotto il passo|Dati fino a giugno 2026 sulle buste paga. Gli autori descrivono la differenza senza stabilirne con certezza la causa.] dei coetanei nei lavori meno esposti. Il calo passa soprattutto dalle [minori assunzioni|Le uscite dal lavoro contano meno. Il calo si concentra dove l’IA sostituisce le mansioni.]. Per l’Italia manca una misura equivalente.","f":"Stanford"},
-{"q":"Contano di più le competenze tecniche o quelle umane?","a":"Servono entrambe. In testa c’è l’[alfabetizzazione sull’IA|Indicata come essenziale dal 53% dei datori di lavoro.], ma [sette delle prime dieci competenze non sono tecniche|Tra queste resilienza (46%), pensiero analitico (45%) e creativo (42%), leadership e collaborazione (39%).].","f":"World Economic Forum"},
-{"q":"Dovrò rimettermi a studiare?","a":"È probabile. Su 100 lavoratori, [64 avranno bisogno di formazione|31 si aggiorneranno nel proprio ruolo, 19 cambieranno ruolo, 14 difficilmente saranno formati.] entro il 2032. In Italia quelli a rischio di restare senza sono [15|Previsione dei grandi datori di lavoro per l’Italia.].","f":"World Economic Forum"}
+ {
+  "q": "L’IA sta già cancellando posti di lavoro?",
+  "a": "Finora ha [pesato poco sui licenziamenti|Tra i datori di lavoro Ocse che usano l’IA, l’11% ha ridotto il personale. Di questi, il 9% dà all’IA un ruolo principale e il 24% un ruolo secondario.]. Le grandi aziende prevedono per il futuro [19 milioni di posti creati e 18 eliminati|Stima mondiale al 2032 per l’IA generativa e agentica. È una previsione dei datori di lavoro.]. In Italia la Banca d’Italia non rileva finora [effetti significativi|Tra le imprese con almeno 20 addetti che usano l’IA, l’84% non ha visto effetti sul numero degli occupati negli ultimi tre anni, il 10% segnala un calo e il 6% un aumento.].",
+  "f": "Ocse; World Economic Forum; Banca d’Italia",
+  "k": [
+   "cancella",
+   "licenzi",
+   "perso",
+   "persi",
+   "perdita",
+   "posti",
+   "eliminat",
+   "rubando",
+   "ruba"
+  ]
+ },
+ {
+  "q": "Quali lavori sono più esposti?",
+  "a": "Soprattutto quelli [impiegatizi|Inserimento dati, dattilografia, contabilità e lavori d’ufficio. Nella fascia più alta ci sono anche analisti finanziari e sviluppatori web.]. In Italia spiccano [sportelli e segreterie|Studio Inapp: protocollo e smistamento documenti, cassa interna, sportelli postali, bancari e assicurativi, segreteria.]. [Esposto|Una parte delle mansioni può essere svolta o cambiata dall’IA. Il posto può restare.] non significa eliminato.",
+  "f": "Ilo; Inapp",
+  "k": [
+   "esposti",
+   "quali lavori",
+   "quale lavoro",
+   "professioni",
+   "rischio",
+   "mestieri"
+  ]
+ },
+ {
+  "q": "Che cosa succede ai giovani?",
+  "a": "Negli Stati Uniti i 22-25enni nei lavori esposti sono [19% sotto il passo|Dati fino a giugno 2026 sulle buste paga. Gli autori descrivono la differenza senza stabilirne con certezza la causa.] dei coetanei nei lavori meno esposti. Il calo passa soprattutto dalle [minori assunzioni|Le uscite dal lavoro contano meno. Il calo si concentra dove l’IA sostituisce le mansioni.]. Per l’Italia manca una misura equivalente.",
+  "f": "Stanford",
+  "k": [
+   "giovani",
+   "ragazzi",
+   "junior",
+   "neolaureat",
+   "laureati",
+   "ventenni",
+   "primo impiego"
+  ]
+ },
+ {
+  "q": "Contano di più le competenze tecniche o quelle umane?",
+  "a": "Servono entrambe. In testa c’è l’[alfabetizzazione sull’IA|Indicata come essenziale dal 53% dei datori di lavoro.], ma [sette delle prime dieci competenze non sono tecniche|Tra queste resilienza (46%), pensiero analitico (45%) e creativo (42%), leadership e collaborazione (39%).].",
+  "f": "World Economic Forum",
+  "k": [
+   "competenz",
+   "creativ",
+   "critico",
+   "tecnich",
+   "umane",
+   "soft",
+   "relazional"
+  ]
+ },
+ {
+  "q": "Dovrò rimettermi a studiare?",
+  "a": "È probabile. Su 100 lavoratori, [64 avranno bisogno di formazione|31 si aggiorneranno nel proprio ruolo, 19 cambieranno ruolo, 14 difficilmente saranno formati.] entro il 2032. In Italia quelli a rischio di restare senza sono [15|Previsione dei grandi datori di lavoro per l’Italia.].",
+  "f": "World Economic Forum",
+  "k": [
+   "studiare",
+   "formazione",
+   "corsi",
+   "aggiornar",
+   "imparare"
+  ]
+ },
+ {
+  "q": "E in Italia si sono persi posti di lavoro?",
+  "a": "Le fonti consultate non misurano quanti posti siano andati persi per l’IA. Secondo la Banca d’Italia, [l’84% delle imprese che la usano|Imprese dell’industria e dei servizi con almeno 20 addetti. Il 10% segnala un effetto negativo sull’occupazione, il 6% uno positivo.] non ha visto effetti sul numero degli occupati. Per i prossimi tre anni [il 20% si aspetta un calo|Il 64% non prevede conseguenze e il 16% un aumento.].",
+  "f": "Banca d’Italia, Relazione annuale sul 2025",
+  "k": [
+   "italia",
+   "italian",
+   "in itali"
+  ]
+ },
+ {
+  "q": "Le donne sono più esposte degli uomini?",
+  "a": "Sì. Nei Paesi ricchi il [9,6% delle donne occupate|Contro il 3,5% degli uomini. È la fascia di esposizione più alta.] svolge un lavoro nella fascia più esposta. Conta la presenza femminile nei lavori d’ufficio. [Esposto|Una parte delle mansioni può essere svolta o cambiata dall’IA. Il posto può restare.] non significa perso.",
+  "f": "Ilo",
+  "k": [
+   "donn",
+   "uomini",
+   "genere",
+   "femmin"
+  ]
+ }
 ]

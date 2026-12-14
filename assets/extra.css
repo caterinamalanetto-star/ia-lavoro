@@ -12,3 +12,9 @@
 .people{display:block;width:100%;height:auto}
 .people g{transition:fill .35s,opacity .25s}
 @media (max-width:519px){.row{grid-template-columns:1fr;gap:0}}
+.lab{display:flex;align-items:center;gap:8px}
+.ic{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic path{stroke-dasharray:1;animation:draw 1.2s ease both}
+.row.wait{opacity:0}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

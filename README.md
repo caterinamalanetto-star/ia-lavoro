@@ -6,6 +6,6 @@
 - [Donne e uomini esposti](https://caterinamalanetto-star.github.io/ia-lavoro/esposizione/)
 - [I giovani](https://caterinamalanetto-star.github.io/ia-lavoro/giovani/)
 - [Le competenze](https://caterinamalanetto-star.github.io/ia-lavoro/competenze/)
-- [100 lavoratori e la formazione](https://caterinamalanetto-star.github.io/ia-lavoro/formazione/)
+- [Inserisci il tuo lavoro](https://caterinamalanetto-star.github.io/ia-lavoro/lavoro/)
 
 Fonti: Ocse, World Economic Forum, Ilo, Inapp, Stanford Digital Economy Lab, Banca d’Italia. Dati in `data/`.

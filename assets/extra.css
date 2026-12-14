@@ -18,3 +18,23 @@
 .row.wait{opacity:0}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.art{display:block;width:100%;max-width:440px;height:auto;margin:18px auto 0;color:var(--ink);overflow:hidden}
+.art .ln{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}.art .fill{fill:var(--tip-bg)}.art .thick{stroke-width:3}
+.art .type{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:1;animation:draw 2.2s linear infinite}
+.art .f{animation:float 3s ease-in-out infinite}.art .bob{animation:float 1.8s ease-in-out infinite}
+.art .walk{animation:walk 4.2s linear infinite}.art .stop{animation:stop 4.2s linear infinite}
+.art .fly{animation:fly 3.3s ease-in-out infinite;opacity:0}
+.art .rise{transform-box:fill-box;transform-origin:bottom;animation:rise 3.6s ease-in-out infinite}
+.art .climb{animation:climb 3.6s ease-in-out infinite}
+.art .pulse{animation:blink 1.2s ease-in-out infinite}
+.art .spin,.art .spinr{animation:turn 7s linear infinite}.art .spinr{animation-direction:reverse;animation-duration:4.5s}
+.art .beat{transform-box:fill-box;transform-origin:center;animation:hb 1.4s ease-in-out infinite}
+.art .sweep{animation:sweep 6s ease-in-out infinite alternate}
+@keyframes float{50%{transform:translateY(-5px)}}
+@keyframes walk{0%{transform:translateX(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateX(228px);opacity:0}}
+@keyframes stop{0%{transform:translateX(0);opacity:0}10%{opacity:1}55%{transform:translateX(150px)}85%{transform:translateX(150px);opacity:1}100%{transform:translateX(120px);opacity:0}}
+@keyframes fly{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(46px,8px) scale(.9)}}
+@keyframes rise{0%{transform:scaleY(.5)}45%,85%{transform:scaleY(1)}100%{transform:scaleY(.5)}}
+@keyframes climb{0%{transform:translateY(44px)}60%,85%{transform:translateY(14px)}100%{transform:translateY(44px)}}
+@keyframes blink{50%{opacity:.15}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes hb{15%{transform:scale(1.12)}30%{transform:scale(1)}}
+@keyframes sweep{to{transform:translateX(240px)}}

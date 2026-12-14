@@ -1,0 +1,428 @@
+Codice;Mestiere;Punteggio;Livello
+1111;Parlamentari e amministratori eletti;0,31;0
+1112;Alti dirigenti della pubblica amministrazione;0,38;1
+1113;Capi tradizionali e di villaggio;0,23;0
+1114;Dirigenti di associazioni, partiti e sindacati;0,37;1
+1120;Amministratori delegati e direttori generali;0,38;1
+1211;Direttori finanziari;0,37;1
+1212;Direttori delle risorse umane;0,36;1
+1213;Dirigenti di pianificazione e strategie;0,36;0
+1219;Altri dirigenti amministrativi e dei servizi alle imprese;0,42;3
+1221;Direttori vendite e marketing;0,41;3
+1222;Direttori di pubblicità e relazioni pubbliche;0,39;1
+1223;Direttori di ricerca e sviluppo;0,4;1
+1311;Dirigenti di aziende agricole e forestali;0,27;1
+1312;Dirigenti di allevamenti ittici e pesca;0,22;0
+1321;Direttori di stabilimento industriale;0,38;1
+1322;Dirigenti di miniere e cave;0,35;1
+1323;Dirigenti di imprese edili;0,34;1
+1324;Responsabili di logistica e distribuzione;0,38;1
+1330;Dirigenti dei servizi informatici;0,44;3
+1341;Responsabili di asili e servizi per l'infanzia;0,3;1
+1342;Dirigenti sanitari;0,36;1
+1343;Responsabili di strutture per anziani;0,34;1
+1344;Dirigenti dei servizi sociali;0,37;1
+1345;Presidi e dirigenti scolastici;0,36;1
+1346;Direttori di filiale di banca o assicurazione;0,47;3
+1349;Altri dirigenti di servizi professionali;0,38;1
+1411;Direttori d'albergo;0,37;2
+1412;Gestori e direttori di ristorante;0,36;1
+1420;Dirigenti del commercio al dettaglio e all'ingrosso;0,44;3
+1431;Direttori di centri sportivi e culturali;0,32;1
+2111;Fisici e astronomi;0,38;2
+2112;Meteorologi;0,54;4
+2113;Chimici;0,39;1
+2114;Geologi e geofisici;0,36;1
+2120;Matematici, attuari e statistici;0,56;4
+2131;Biologi, botanici e zoologi;0,4;3
+2132;Agronomi e consulenti agricoli e forestali;0,29;0
+2133;Specialisti della tutela ambientale;0,38;1
+2141;Ingegneri industriali e gestionali;0,37;1
+2142;Ingegneri civili;0,3;0
+2143;Ingegneri ambientali;0,38;1
+2144;Ingegneri meccanici;0,32;0
+2145;Ingegneri chimici;0,35;1
+2146;Ingegneri minerari e metallurgici;0,29;0
+2149;Altri ingegneri;0,3;0
+2151;Ingegneri elettrici;0,31;0
+2152;Ingegneri elettronici;0,42;3
+2153;Ingegneri delle telecomunicazioni;0,48;3
+2161;Architetti;0,37;1
+2162;Architetti del paesaggio;0,37;1
+2163;Designer di prodotto e di moda (stilisti);0,35;1
+2164;Urbanisti e pianificatori del traffico;0,41;1
+2165;Cartografi e topografi;0,44;3
+2166;Grafici e designer multimediali;0,49;3
+2211;Medici di famiglia e generici;0,29;0
+2212;Medici specialisti;0,27;0
+2221;Infermieri;0,25;0
+2222;Ostetriche;0,3;1
+2230;Specialisti di medicine tradizionali e complementari;0,32;1
+2240;Operatori paramedici;0,23;0
+2250;Veterinari;0,14;0
+2261;Dentisti;0,15;0
+2262;Farmacisti;0,33;1
+2263;Specialisti di igiene ambientale e del lavoro;0,28;0
+2264;Fisioterapisti;0,28;1
+2265;Dietisti e nutrizionisti;0,41;1
+2266;Logopedisti e audiologi;0,24;0
+2267;Optometristi;0,24;0
+2269;Altri specialisti della salute;0,2;0
+2310;Professori e docenti universitari;0,37;1
+2320;Insegnanti della formazione professionale;0,35;1
+2330;Professori di scuole medie e superiori;0,3;0
+2341;Maestri di scuola primaria;0,26;0
+2342;Educatori della prima infanzia (asilo);0,21;0
+2351;Esperti di metodi didattici;0,39;2
+2352;Insegnanti di sostegno;0,28;0
+2353;Insegnanti di lingue (fuori dalla scuola);0,34;1
+2354;Insegnanti di musica (fuori dalla scuola);0,35;1
+2355;Insegnanti di arte (fuori dalla scuola);0,35;1
+2356;Formatori informatici;0,47;3
+2359;Altri insegnanti e formatori;0,33;1
+2411;Commercialisti, contabili e revisori;0,51;4
+2412;Consulenti finanziari e di investimento;0,57;4
+2413;Analisti finanziari;0,62;5
+2421;Consulenti di direzione e organizzazione;0,46;3
+2422;Specialisti di politiche pubbliche;0,42;1
+2423;Specialisti delle risorse umane e orientatori;0,45;3
+2424;Specialisti della formazione del personale;0,41;3
+2431;Specialisti di marketing e pubblicità;0,55;4
+2432;Specialisti di relazioni pubbliche e comunicazione;0,43;3
+2433;Venditori tecnici e informatori medico-scientifici;0,5;4
+2434;Venditori di prodotti informatici;0,51;4
+2511;Analisti di sistemi;0,49;3
+2512;Sviluppatori di software;0,53;4
+2513;Sviluppatori web e multimediali;0,6;5
+2514;Programmatori di applicazioni;0,57;4
+2519;Altri sviluppatori e analisti software;0,55;4
+2521;Progettisti e amministratori di database;0,57;4
+2522;Amministratori di sistema;0,57;4
+2523;Specialisti di reti informatiche;0,52;4
+2529;Altri specialisti di database e reti;0,49;3
+2611;Avvocati;0,36;1
+2612;Magistrati e giudici;0,31;0
+2619;Altri giuristi (notai, consulenti legali);0,37;1
+2621;Archivisti e curatori di musei;0,47;3
+2622;Bibliotecari;0,55;4
+2631;Economisti;0,55;4
+2632;Sociologi e antropologi;0,48;3
+2633;Filosofi, storici e politologi;0,47;3
+2634;Psicologi;0,39;2
+2635;Assistenti sociali e consulenti;0,28;0
+2636;Sacerdoti e ministri di culto;0,17;0
+2641;Scrittori e autori;0,55;4
+2642;Giornalisti;0,54;4
+2643;Traduttori e interpreti;0,59;4
+2651;Pittori, scultori e artisti visivi;0,21;0
+2652;Musicisti, cantanti e compositori;0,28;0
+2653;Ballerini e coreografi;0,19;0
+2654;Registi e produttori di cinema e teatro;0,37;1
+2655;Attori;0,31;1
+2656;Conduttori radio e tv;0,47;3
+2659;Altri artisti e performer;0,13;0
+3111;Periti chimici e fisici;0,26;0
+3112;Geometri e tecnici civili;0,28;0
+3113;Periti elettrotecnici;0,27;0
+3114;Periti elettronici;0,38;1
+3115;Periti meccanici;0,26;0
+3116;Tecnici dei processi chimici;0,32;0
+3117;Periti minerari e metallurgici;0,28;0
+3118;Disegnatori tecnici;0,35;1
+3119;Altri tecnici delle scienze e dell'ingegneria;0,26;0
+3121;Capisquadra in miniera;0,29;0
+3122;Capireparto in fabbrica;0,35;1
+3123;Capocantieri edili;0,28;0
+3131;Operatori di centrali elettriche;0,28;0
+3132;Operatori di inceneritori e depuratori;0,27;0
+3133;Controllori di impianti chimici;0,29;0
+3134;Operatori di raffineria;0,29;0
+3135;Controllori di processo nelle acciaierie;0,31;1
+3141;Tecnici di laboratorio biologico;0,38;2
+3142;Periti agrari;0,26;0
+3143;Tecnici forestali;0,21;0
+3151;Macchinisti navali;0,23;0
+3152;Ufficiali di navigazione e piloti di porto;0,29;0
+3153;Piloti d'aereo;0,27;0
+3154;Controllori di volo;0,31;1
+3155;Tecnici elettronici per la sicurezza del volo;0,34;1
+3211;Tecnici di radiologia;0,22;0
+3212;Tecnici di laboratorio medico;0,31;1
+3213;Tecnici e assistenti di farmacia;0,3;1
+3214;Odontotecnici e tecnici di protesi;0,18;0
+3221;Assistenti infermieristici;0,22;1
+3222;Assistenti di ostetricia;0,2;0
+3230;Operatori di medicine tradizionali e complementari;0,19;0
+3240;Tecnici e assistenti veterinari;0,14;0
+3251;Assistenti di studio dentistico e igienisti;0,16;0
+3252;Tecnici di cartelle cliniche e dati sanitari;0,52;4
+3253;Operatori sanitari di comunità;0,22;0
+3254;Ottici;0,24;0
+3255;Assistenti di fisioterapia;0,17;0
+3256;Assistenti di studio medico;0,35;2
+3257;Ispettori di igiene e sicurezza sul lavoro;0,24;0
+3258;Autisti e soccorritori di ambulanza;0,22;0
+3259;Altri tecnici sanitari;0,3;1
+3311;Broker e operatori di borsa;0,63;5
+3312;Addetti a prestiti e mutui;0,6;5
+3313;Tecnici contabili;0,49;3
+3314;Tecnici statistici e matematici;0,57;4
+3315;Periti estimatori e liquidatori di danni;0,45;3
+3321;Agenti assicurativi;0,53;4
+3322;Agenti di commercio e rappresentanti;0,49;3
+3323;Addetti agli acquisti (buyer);0,39;1
+3324;Intermediari commerciali;0,44;3
+3331;Spedizionieri doganali;0,57;4
+3332;Organizzatori di eventi e congressi;0,48;3
+3333;Addetti al collocamento e intermediari del lavoro;0,39;1
+3334;Agenti immobiliari e amministratori di proprietà;0,35;1
+3339;Altri agenti di servizi alle imprese;0,44;3
+3341;Capiufficio;0,43;3
+3342;Segretari di studio legale;0,55;4
+3343;Segretari di direzione e assistenti amministrativi;0,54;4
+3344;Segretari di studio medico;0,53;4
+3351;Doganieri e ispettori di frontiera;0,32;1
+3352;Funzionari del fisco;0,49;3
+3353;Funzionari di previdenza e assistenza;0,45;3
+3354;Funzionari addetti a licenze e permessi;0,43;3
+3355;Ispettori di polizia e investigatori;0,23;0
+3359;Altri funzionari di controllo pubblico;0,36;1
+3411;Tecnici e praticanti di studio legale;0,39;2
+3412;Assistenti dei servizi sociali;0,33;1
+3413;Catechisti e assistenti religiosi;0,12;0
+3421;Atleti e calciatori professionisti;0,23;0
+3422;Allenatori e arbitri;0,37;1
+3423;Istruttori di fitness e palestra;0,25;0
+3431;Fotografi;0,39;2
+3432;Arredatori e decoratori d'interni;0,37;1
+3433;Tecnici di musei, gallerie e biblioteche;0,37;2
+3434;Chef;0,25;0
+3511;Tecnici di esercizio informatico;0,43;3
+3512;Tecnici dell'assistenza informatica (help desk);0,47;3
+3513;Tecnici di reti e sistemi;0,43;3
+3514;Tecnici web;0,53;4
+3521;Tecnici audio e video;0,35;1
+3522;Tecnici delle telecomunicazioni;0,45;1
+4110;Impiegati d'ufficio;0,6;5
+4120;Segretari e segretarie;0,58;4
+4131;Dattilografi e videoscrittori;0,65;5
+4132;Addetti all'inserimento dati;0,7;5
+4211;Impiegati di sportello bancario e cassieri di banca;0,58;4
+4212;Croupier e addetti alle scommesse;0,45;3
+4213;Addetti ai monti di pegno e prestatori di denaro;0,48;3
+4214;Addetti al recupero crediti;0,43;3
+4221;Impiegati di agenzia di viaggi;0,56;4
+4222;Operatori di call center (informazioni);0,58;4
+4223;Centralinisti;0,54;4
+4224;Receptionist d'albergo;0,51;4
+4225;Addetti allo sportello informazioni;0,57;4
+4226;Receptionist;0,57;4
+4227;Intervistatori per sondaggi e ricerche di mercato;0,55;4
+4229;Altri addetti all'informazione dei clienti;0,42;3
+4311;Impiegati contabili;0,64;5
+4312;Impiegati di finanza, assicurazioni e statistica;0,64;5
+4313;Addetti alle paghe;0,61;5
+4321;Magazzinieri e addetti alle scorte;0,37;1
+4322;Impiegati della programmazione della produzione;0,44;3
+4323;Impiegati dei trasporti;0,5;4
+4411;Impiegati di biblioteca;0,46;3
+4412;Postini e addetti allo smistamento;0,41;3
+4413;Correttori di bozze e addetti alla codifica;0,51;4
+4414;Scrivani;0,58;4
+4415;Addetti ad archivio e fotocopie;0,37;2
+4416;Impiegati dell'ufficio personale;0,6;5
+4419;Altri impiegati d'ufficio;0,63;5
+5111;Assistenti di volo e di bordo;0,22;0
+5112;Controllori sui mezzi di trasporto;0,25;1
+5113;Guide turistiche e accompagnatori;0,32;1
+5120;Cuochi;0,18;0
+5131;Camerieri;0,28;1
+5132;Baristi e barman;0,26;0
+5141;Parrucchieri e barbieri;0,17;0
+5142;Estetisti;0,18;0
+5151;Responsabili delle pulizie in uffici e alberghi;0,22;0
+5152;Governanti e collaboratori di casa;0,2;0
+5153;Portieri e custodi di edifici;0,27;1
+5161;Astrologi e cartomanti;0,3;1
+5162;Accompagnatori e camerieri personali;0,22;0
+5163;Addetti alle pompe funebri;0,17;0
+5164;Toelettatori e addetti alla cura degli animali;0,14;0
+5165;Istruttori di scuola guida;0,2;0
+5169;Altri addetti ai servizi alla persona;0,21;0
+5211;Ambulanti e venditori al mercato;0,35;2
+5212;Venditori di cibo da strada;0,22;0
+5221;Negozianti;0,43;3
+5222;Capireparto di negozio;0,36;1
+5223;Commessi di negozio;0,38;2
+5230;Cassieri e bigliettai;0,39;2
+5241;Modelli e indossatori;0,25;0
+5242;Dimostratori e promoter;0,42;3
+5243;Venditori porta a porta;0,46;3
+5244;Venditori di call center e telemarketing;0,61;5
+5245;Benzinai;0,24;1
+5246;Addetti al banco di bar e tavole calde;0,24;0
+5311;Operatori dell'infanzia e babysitter;0,19;0
+5312;Assistenti degli insegnanti;0,24;0
+5321;Operatori sociosanitari (Oss);0,14;0
+5322;Badanti e assistenti domiciliari;0,25;1
+5329;Altri addetti all'assistenza sanitaria;0,15;0
+5411;Vigili del fuoco;0,18;0
+5412;Poliziotti;0,14;0
+5413;Agenti di polizia penitenziaria;0,14;0
+5414;Guardie giurate e addetti alla vigilanza;0,2;0
+5419;Altri addetti alla protezione;0,2;0
+6111;Agricoltori di colture in campo e orticoltori;0,18;0
+6112;Frutticoltori e viticoltori;0,17;0
+6113;Giardinieri e vivaisti;0,18;0
+6114;Agricoltori di colture miste;0,17;0
+6121;Allevatori di bestiame e produttori di latte;0,17;0
+6122;Avicoltori;0,19;0
+6123;Apicoltori;0,22;0
+6129;Altri allevatori;0,2;0
+6130;Agricoltori e allevatori (aziende miste);0,19;0
+6210;Lavoratori forestali;0,12;0
+6221;Addetti all'acquacoltura;0,22;0
+6222;Pescatori in acque interne e costiere;0,17;0
+6223;Pescatori d'alto mare;0,18;0
+6224;Cacciatori;0,09;0
+6310;Agricoltori di sussistenza;0,13;0
+6320;Allevatori di sussistenza;0,13;0
+6330;Agricoltori e allevatori di sussistenza;0,12;0
+6340;Pescatori e raccoglitori di sussistenza;0,12;0
+7111;Costruttori di case;0,14;0
+7112;Muratori;0,09;0
+7113;Scalpellini e tagliatori di pietra;0,11;0
+7114;Cementisti;0,1;0
+7115;Carpentieri e falegnami;0,13;0
+7119;Altri operai edili specializzati;0,09;0
+7121;Copritetto;0,13;0
+7122;Piastrellisti e posatori di pavimenti;0,1;0
+7123;Intonacatori;0,11;0
+7124;Installatori di isolamenti;0,13;0
+7125;Vetrai;0,14;0
+7126;Idraulici;0,18;0
+7127;Tecnici di condizionatori e frigoriferi;0,21;0
+7131;Imbianchini e pittori edili;0,13;0
+7132;Verniciatori a spruzzo;0,12;0
+7133;Addetti alla pulizia di facciate;0,09;0
+7211;Fonditori;0,13;0
+7212;Saldatori;0,13;0
+7213;Lattonieri e carrozzieri;0,21;0
+7214;Montatori di carpenteria metallica;0,11;0
+7215;Montatori di funi e cavi;0,13;0
+7221;Fabbri;0,17;0
+7222;Attrezzisti;0,2;0
+7223;Operatori di macchine utensili per metalli;0,18;0
+7224;Lucidatori e affilatori di metalli;0,17;0
+7231;Meccanici d'auto;0,18;0
+7232;Meccanici d'aereo;0,19;0
+7233;Meccanici di macchine agricole e industriali;0,17;0
+7234;Riparatori di biciclette;0,13;0
+7311;Orologiai e meccanici di precisione;0,21;0
+7312;Liutai e accordatori;0,14;0
+7313;Orefici e gioiellieri;0,18;0
+7314;Ceramisti e vasai;0,18;0
+7315;Soffiatori e lavoratori del vetro;0,19;0
+7316;Insegnisti, decoratori e incisori;0,18;0
+7317;Artigiani del legno e del vimini;0,14;0
+7318;Artigiani di tessuti e pelle;0,13;0
+7321;Tecnici di prestampa;0,38;2
+7322;Tipografi;0,25;0
+7323;Legatori e addetti alla finitura di stampa;0,22;0
+7411;Elettricisti;0,19;0
+7412;Elettromeccanici;0,17;0
+7413;Installatori di linee elettriche;0,15;0
+7421;Riparatori di apparecchi elettronici;0,25;0
+7422;Installatori di impianti informatici e di telecomunicazione;0,24;0
+7511;Macellai e pescivendoli;0,13;0
+7512;Panettieri e pasticcieri;0,17;0
+7513;Casari;0,22;0
+7514;Addetti alle conserve di frutta e verdura;0,15;0
+7515;Assaggiatori di cibi e bevande (sommelier);0,31;1
+7516;Lavoratori del tabacco;0,14;0
+7521;Addetti al trattamento del legno;0,22;0
+7522;Ebanisti e mobilieri;0,16;0
+7523;Operatori di macchine per il legno;0,22;0
+7531;Sarti, pellicciai e cappellai;0,15;0
+7532;Modellisti e tagliatori di abbigliamento;0,17;0
+7533;Cucitori e ricamatori;0,12;0
+7534;Tappezzieri;0,18;0
+7535;Conciatori;0,11;0
+7536;Calzolai;0,17;0
+7541;Sommozzatori;0,16;0
+7542;Addetti alle esplosioni (fochini);0,12;0
+7543;Addetti al controllo qualità dei prodotti;0,31;1
+7544;Disinfestatori;0,13;0
+7549;Altri artigiani;0,14;0
+8111;Minatori e cavatori;0,17;0
+8112;Operatori di impianti per minerali e pietre;0,21;0
+8113;Trivellatori di pozzi;0,19;0
+8114;Operatori di impianti per cemento e pietra;0,23;0
+8121;Operatori di impianti per la lavorazione dei metalli;0,26;0
+8122;Addetti a galvanica e rivestimento dei metalli;0,2;0
+8131;Operatori di impianti chimici;0,24;0
+8132;Operatori di macchine fotografiche industriali;0,27;0
+8141;Operatori di macchine per la gomma;0,18;0
+8142;Operatori di macchine per la plastica;0,17;0
+8143;Operatori di macchine per la carta;0,18;0
+8151;Operatori di filatura;0,15;0
+8152;Operatori di tessitura e maglieria;0,16;0
+8153;Operatori di macchine da cucire;0,15;0
+8154;Addetti a tintura e lavaggio industriale;0,21;0
+8155;Operatori di macchine per pelli;0,15;0
+8156;Operatori di macchine per calzature;0,16;0
+8157;Addetti alle lavanderie;0,16;0
+8159;Altri operatori di macchine tessili e per pelli;0,16;0
+8160;Operai dell'industria alimentare;0,15;0
+8171;Operatori di cartiere;0,28;1
+8172;Operatori di impianti per il legno;0,14;0
+8181;Operatori di impianti per vetro e ceramica;0,17;0
+8182;Conduttori di caldaie;0,2;0
+8183;Addetti a imballaggio e imbottigliamento;0,22;0
+8211;Montatori di macchinari;0,27;1
+8212;Montatori di apparecchi elettrici ed elettronici;0,28;1
+8219;Altri assemblatori;0,32;1
+8311;Macchinisti di treno;0,2;0
+8312;Manovratori e addetti agli scambi ferroviari;0,17;0
+8321;Conducenti di motocicli e rider in moto;0,25;1
+8322;Autisti di auto, taxi e furgoni;0,28;2
+8331;Autisti di autobus e tram;0,18;0
+8332;Camionisti;0,24;1
+8341;Conducenti di macchine agricole e forestali;0,12;0
+8342;Operatori di escavatori e ruspe;0,13;0
+8343;Gruisti;0,18;0
+8344;Carrellisti (muletti);0,2;0
+8350;Marinai;0,14;0
+9111;Colf;0,14;0
+9112;Addetti alle pulizie di uffici e alberghi;0,12;0
+9121;Lavandai e stiratori a mano;0,14;0
+9122;Lavaggisti di veicoli;0,09;0
+9123;Lavavetri;0,11;0
+9129;Altri addetti alle pulizie;0,1;0
+9211;Braccianti agricoli;0,09;0
+9212;Operai di allevamento;0,12;0
+9213;Braccianti di aziende agricole miste;0,11;0
+9214;Manovali di giardinaggio e orticoltura;0,12;0
+9215;Operai forestali;0,09;0
+9216;Operai della pesca e acquacoltura;0,11;0
+9311;Manovali di miniera;0,11;0
+9312;Manovali di opere civili e stradali;0,09;0
+9313;Manovali edili;0,09;0
+9321;Imballatori a mano;0,2;0
+9329;Altri operai non qualificati dell'industria;0,12;0
+9331;Conducenti di veicoli a pedali o a mano;0,21;0
+9332;Conducenti di veicoli a trazione animale;0,13;0
+9333;Facchini e scaricatori;0,14;0
+9334;Scaffalisti;0,2;0
+9411;Addetti al fast food;0,18;0
+9412;Aiuto cuochi;0,13;0
+9510;Addetti ai piccoli servizi di strada;0,18;0
+9520;Venditori di strada (non alimentari);0,2;0
+9611;Operatori ecologici (raccolta rifiuti);0,09;0
+9612;Addetti alla selezione dei rifiuti;0,18;0
+9613;Spazzini;0,09;0
+9621;Corrieri, fattorini e portabagagli;0,37;2
+9622;Tuttofare;0,11;0
+9623;Letturisti e addetti ai distributori automatici;0,38;2
+9624;Raccoglitori di acqua e legna;0,09;0
+9629;Altri lavoratori non qualificati;0,29;1

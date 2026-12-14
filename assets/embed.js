@@ -4,7 +4,7 @@
 (function () {
   if (window.__radarQNv2) return;
   window.__radarQNv2 = 1;
-  var O = "https://ACCOUNT.github.io";
+  var O = "https://caterinamalanetto-star.github.io";
   var MQ = window.matchMedia("(prefers-color-scheme: dark)");
 
   function frames() {
